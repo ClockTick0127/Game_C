@@ -1,4 +1,4 @@
-# Dependabot: 의존성·GitHub Actions·Docker 이미지의 새 버전이 나오면 업데이트 PR을 자동으로 올려 준다.
+# 일반 버전 업데이트 PR을 일시 중지한다. 재개하려면 업데이트할 항목의 PR 한도를 올린다.
 # PR을 병합하기 전에는 항상 CI(lint, 서식, 타입체크, 테스트, 빌드, 감사, Docker)가 통과하는지 확인한다.
 # 처리 방법은 README의 "의존성 업데이트(Dependabot)"를 참고한다.
 version: 2
@@ -8,7 +8,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       # 마이너·패치 업데이트는 한 PR로 묶어 PR이 쏟아지지 않게 한다
       minor-and-patch:
@@ -27,6 +27,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
 
   # Dockerfile의 베이스 이미지 (node:24-slim)
   # Node 메이저 버전이 바뀌는 PR은 실제 배포 런타임이 바뀌는 것이라, CI가 통과해도 바로 병합하지 말고
@@ -35,3 +36,4 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0

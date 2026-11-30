@@ -142,11 +142,11 @@ npm run lint            # ESLint (TypeScript, React Hooks, 접근성 jsx-a11y)
 npm run format:check    # Prettier 서식 검사 (npm run format 으로 자동 정리)
 ```
 
-CI가 lint, 서식, 타입체크, 테스트, 빌드, 운영 의존성 취약점 검사(`npm audit`)를 실행합니다. 매주 월요일에도 자동으로 한 번 실행되고, Dependabot이 의존성·GitHub Actions·Docker 이미지 업데이트 PR을 올립니다. 줄바꿈은 LF로 통일합니다(`.gitattributes`, `.editorconfig`).
+`main`에 푸시하거나 PR을 열고 갱신하면 CI가 lint, 서식, 타입체크, 테스트, 빌드, 운영 의존성 취약점 검사(`npm audit`), Docker 기동 확인을 실행합니다. 줄바꿈은 LF로 통일합니다(`.gitattributes`, `.editorconfig`).
 
 ### 의존성 업데이트 (Dependabot)
 
-매주 npm 의존성, GitHub Actions, Docker 베이스 이미지의 새 버전을 확인해 PR을 올립니다(`.github/dependabot.yml`). npm 마이너·패치 업데이트는 한 PR로 묶입니다. 병합하기 전에 아래를 확인하세요.
+일반 버전 업데이트 PR은 일시 중지 상태입니다. 재개하려면 `.github/dependabot.yml`에서 npm, GitHub Actions, Docker 중 원하는 항목의 `open-pull-requests-limit`를 0보다 큰 값으로 설정합니다. npm 마이너·패치 업데이트는 한 PR로 묶입니다. 병합하기 전에 아래를 확인하세요.
 
 - **CI가 통과해야 합니다.** lint, 서식, 타입체크, 테스트, 빌드, 감사, Docker 빌드가 모두 성공해야 병합합니다.
 - **메이저 버전 상승은 변경 내용을 읽어 봅니다.** CI가 통과해도 동작이 달라질 수 있습니다.
